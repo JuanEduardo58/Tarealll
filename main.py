@@ -2,6 +2,34 @@ from db import init_db
 from crud import create_item, list_items, update_item, delete_item
 
 
+def read_name(prompt):
+    while True:
+        value = input(prompt).strip()
+        if value:
+            return value
+        print("El nombre no puede estar vacio")
+
+
+def read_price(prompt):
+    while True:
+        try:
+            value = float(input(prompt))
+            if value < 0:
+                print("El precio no puede ser negativo")
+                continue
+            return value
+        except ValueError:
+            print("Precio invalido, escribe un numero")
+
+
+def read_id(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Id invalido, escribe un numero entero")
+
+
 def menu():
     print("\n--- CRUD de Items ---")
     print("1. Crear item")
@@ -17,8 +45,8 @@ def main():
     while True:
         op = menu()
         if op == "1":
-            name = input("Nombre: ")
-            price = float(input("Precio: "))
+            name = read_name("Nombre: ")
+            price = read_price("Precio: ")
             new_id = create_item(name, price)
             print(f"Item creado con id {new_id}")
         elif op == "2":
@@ -28,15 +56,15 @@ def main():
             for item in items:
                 print(f"{item['id']} | {item['name']} | ${item['price']:.2f}")
         elif op == "3":
-            item_id = int(input("Id del item a editar: "))
-            name = input("Nuevo nombre: ")
-            price = float(input("Nuevo precio: "))
+            item_id = read_id("Id del item a editar: ")
+            name = read_name("Nuevo nombre: ")
+            price = read_price("Nuevo precio: ")
             if update_item(item_id, name, price):
                 print("Item actualizado")
             else:
                 print("No existe un item con ese id")
         elif op == "4":
-            item_id = int(input("Id del item a eliminar: "))
+            item_id = read_id("Id del item a eliminar: ")
             if delete_item(item_id):
                 print("Item eliminado")
             else:
