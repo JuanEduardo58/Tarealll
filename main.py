@@ -1,5 +1,5 @@
 from db import init_db
-from crud import create_item, list_items, update_item
+from crud import create_item, list_items, update_item, delete_item
 
 
 def menu():
@@ -7,6 +7,7 @@ def menu():
     print("1. Crear item")
     print("2. Listar items")
     print("3. Editar item")
+    print("4. Eliminar item")
     print("0. Salir")
     return input("Opcion: ")
 
@@ -32,6 +33,12 @@ def main():
             price = float(input("Nuevo precio: "))
             if update_item(item_id, name, price):
                 print("Item actualizado")
+            else:
+                print("No existe un item con ese id")
+        elif op == "4":
+            item_id = int(input("Id del item a eliminar: "))
+            if delete_item(item_id):
+                print("Item eliminado")
             else:
                 print("No existe un item con ese id")
         elif op == "0":
