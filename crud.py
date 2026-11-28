@@ -23,3 +23,9 @@ def update_item(item_id, name, price):
             (name, price, item_id),
         )
         return cur.rowcount > 0
+
+
+def delete_item(item_id):
+    with get_connection() as conn:
+        cur = conn.execute("DELETE FROM items WHERE id = ?", (item_id,))
+        return cur.rowcount > 0
