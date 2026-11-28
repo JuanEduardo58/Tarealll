@@ -1,11 +1,12 @@
 from db import init_db
-from crud import create_item, list_items
+from crud import create_item, list_items, update_item
 
 
 def menu():
     print("\n--- CRUD de Items ---")
     print("1. Crear item")
     print("2. Listar items")
+    print("3. Editar item")
     print("0. Salir")
     return input("Opcion: ")
 
@@ -25,6 +26,14 @@ def main():
                 print("No hay items registrados")
             for item in items:
                 print(f"{item['id']} | {item['name']} | ${item['price']:.2f}")
+        elif op == "3":
+            item_id = int(input("Id del item a editar: "))
+            name = input("Nuevo nombre: ")
+            price = float(input("Nuevo precio: "))
+            if update_item(item_id, name, price):
+                print("Item actualizado")
+            else:
+                print("No existe un item con ese id")
         elif op == "0":
             break
         else:
